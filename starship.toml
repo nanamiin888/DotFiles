@@ -1,19 +1,19 @@
 # pywal-generated
 format = """
-[](#626878)\
-$os$username[](bg:#626878 fg:#1b1e25)$hostname\
-[](bg:#626878 fg:#626878)\
+[]({color8})\
+$os$username[](bg:{color8} fg:{background})$hostname\
+[](bg:{color8} fg:{color8})\
 $directory\
-[](bg:#7EA0C1 fg:#A0A7A1)\
+[](bg:{color2} fg:{color4})\
 $git_branch$git_commit$git_state$git_metrics$git_status\
-[](bg:#626878 fg:#7EA0C1)\
+[](bg:{color8} fg:{color2})\
 $package$c$cmake$cobol$daml$dart$deno$dotnet$elixir$elm$erlang$fennel$gleam\
 $golang$guix_shell$haskell$haxe$helm$java$julia$kotlin$gradle$lua$nim$nodejs\
 $ocaml$opa$perl$php$pulumi$purescript$python$quarto$raku$rlang$red$ruby$rust\
 $scala$solidity$swift$terraform$typst$vlang$vagrant$zig\
-[](bg:#c6c6c8 fg:#626878)\
+[](bg:{color7} fg:{color8})\
 $cmd_duration\
-[](fg:#c6c6c8)\
+[](fg:{color7})\
 $line_break\
 $character
 """
@@ -35,7 +35,7 @@ $character
 [git_branch]
 format = "[ $symbol$branch(:$remote_branch) ]($style)"
 symbol = "󰘬 "
-style = "fg:#1b1e25 bg:#83A8C3"
+style = "fg:{background} bg:{color6}"
 
 [git_commit]
 
@@ -51,24 +51,24 @@ style = "fg:#1b1e25 bg:#83A8C3"
 [lua]
 symbol = '󰢱 '
 format = '[ $symbol($version )]($style)'
-style = "fg:#1b1e25 bg:#83A8C3"
+style = "fg:{background} bg:{color6}"
 
 [python]
 symbol = '󰌠 '
 format = "[ $symbol($version )]($style)"
-style = "fg:#1b1e25 bg:#83A8C3"
+style = "fg:{background} bg:{color6}"
 
 # MISC
 # ====
 
 [hostname]
 ssh_only = false
-style = "fg:#c6c6c8 bg:#626878"
+style = "fg:{foreground} bg:{color8}"
 format = "[$ssh_symbol$hostname ]($style)"
 ssh_symbol = " "
 
 [os]
-style = "fg:#c6c6c8 bg:#626878"
+style = "fg:{foreground} bg:{color8}"
 disabled = false
 
 [os.symbols]
@@ -80,23 +80,23 @@ disabled = false
 [username]
 show_always = false
 format = '[$user]($style)'
-style_user = "fg:#c6c6c8 bg:#1b1e25"
+style_user = "fg:{foreground} bg:{background}"
 
 [directory]
-style = "fg:#1b1e25 bg:#A0A7A1"
+style = "fg:{background} bg:{color4}"
 read_only = " "
 format = "[ 󰉋 $path ]($style)[$read_only]($read_only_style)"
-read_only_style = "fg:#1b1e25 bold bg:#A0A7A1"
+read_only_style = "fg:{background} bold bg:{color4}"
 
 [sudo]
 disabled = false
 symbol = " "
-style = "fg:#1b1e25 bg:#c6c6c8"
+style = "fg:{background} bg:{color7}"
 format = "[ $symbol]($style)"
 
 [cmd_duration]
 format = "[ 󰔚 $duration ]($style)"
-style = "fg:#1b1e25 bg:#c6c6c8"
+style = "fg:{background} bg:{color7}"
 
 [character]
 success_symbol = "[ 󰁔](bold white)"
