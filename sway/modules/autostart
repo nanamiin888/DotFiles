@@ -1,0 +1,5 @@
+exec mako --config=$HOME/.config/mako/config
+#exec_always autotiling --limit 2
+exec wl-clip-persist --clipboard regular
+exec_always export QT_QPA_PLATFORMTHEME=qt6ct
+exec ~/.config/sway/scripts/weather.sh

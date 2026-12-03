@@ -1,0 +1,36 @@
+
+seat * xcursor_theme "Hackneyed-Dark-24px" 20
+
+exec_always {
+    gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+    gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 
+}
+
+include $HOME/.config/sway/modules/focus
+include $HOME/.cache/wal/colors-sway
+
+# class                 border      bg            text        indicator   child_border
+client.focused          $color4     $color4       $background $color4     $color4
+client.unfocused        $background $background   $foreground $background $background
+client.focused_inactive $background $background   $foreground $background $background
+client.urgent           $color1     $color1       $background $color1     $color1
+
+include $HOME/.config/sway/modules/wallpaper
+
+font pango:GoMonoNerdFont 12
+
+bar {
+    pango_markup enabled
+    position top
+    status_command $HOME/.config/sway/scripts/statusbar.sh
+
+    colors {
+        statusline $foreground
+        background $backgroundd9
+        focused_workspace  $color4        $color4        $background
+        active_workspace   $backgroundd9  $backgroundd9  $foreground
+        inactive_workspace $backgroundd9  $backgroundd9  $foreground
+        urgent_workspace   $color1        $color1        $background
+    }
+}

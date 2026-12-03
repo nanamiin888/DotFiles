@@ -1,0 +1,11 @@
+# Keyboard config, ua and us layout cycled with caps lock
+input type:keyboard {
+    xkb_layout us,ara
+    xkb_options grp:caps_toggle
+}
+
+# Mouse config
+input type:pointer {
+    accel_profile "adaptive"
+    pointer_accel -0.85
+}

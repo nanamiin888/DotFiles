@@ -1,0 +1,18 @@
+# Super(4)/Alt(1)
+set $mod Mod4
+
+# Navigation
+set $left h
+set $down j
+set $up k
+set $right l
+
+# Terminal
+set $term foot
+
+# App launcher
+set $menu fuzzel --config=$HOME/.config/fuzzel/fuzzel.ini
+#set $menu wmenu-run -f "MesloLGMNerdFontMono 15" -N 2e3440ff -n eceff4 -M 2e3440 -m eceff4 -S 88c0d0 -s 2e3440
+
+# File manager
+set $fm thunar

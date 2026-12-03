@@ -1,0 +1,7 @@
+gaps inner 8
+gaps outer 8
+default_border pixel 2
+default_floating_border pixel 2
+titlebar_padding 8 2
+titlebar_border_thickness 2
+#title_align center
