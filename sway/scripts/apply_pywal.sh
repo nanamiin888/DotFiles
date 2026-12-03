@@ -26,3 +26,4 @@ cp "$c/swaylock-config" "$HOME/.config/swaylock/config"
 k="$HOME/.config/kdeglobals"
 grep -q '^ColorScheme=Pywal$' "$k" || cp "$k" "$k.orig"
 cp "$c/kdeglobals" "$k"
+systemctl --user try-restart xdg-desktop-portal-gtk

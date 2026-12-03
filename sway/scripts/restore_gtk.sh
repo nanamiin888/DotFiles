@@ -15,3 +15,4 @@ k="$HOME/.config/kdeglobals"
 if grep -qs '^ColorScheme=Pywal$' "$k" && [[ -f $k.orig ]]; then
     cp "$k.orig" "$k"
 fi
+systemctl --user try-restart xdg-desktop-portal-gtk
