@@ -1,104 +1,22 @@
-# pywal-generated
-format = """
-[]({color8})\
-$os$username[](bg:{color8} fg:{background})$hostname\
-[](bg:{color8} fg:{color8})\
-$directory\
-[](bg:{color2} fg:{color4})\
-$git_branch$git_commit$git_state$git_metrics$git_status\
-[](bg:{color8} fg:{color2})\
-$package$c$cmake$cobol$daml$dart$deno$dotnet$elixir$elm$erlang$fennel$gleam\
-$golang$guix_shell$haskell$haxe$helm$java$julia$kotlin$gradle$lua$nim$nodejs\
-$ocaml$opa$perl$php$pulumi$purescript$python$quarto$raku$rlang$red$ruby$rust\
-$scala$solidity$swift$terraform$typst$vlang$vagrant$zig\
-[](bg:{color7} fg:{color8})\
-$cmd_duration\
-[](fg:{color7})\
-$line_break\
-$character
-"""
+add_newline = true
+format = '${{env_var.SHELL}}$username$directory $character'
 
-# EXCLUDED $
-# ==========
-# to add later if I need them lmao
-# localip, shlvl, singularity, kubernetes
-# vcsh, fossil_branch, fossil_branch_metrics, hg_branch, pijul_channel, docker_context
-# buf, nix_shell, conda, meson, spack
-# memory_usage
-# aws, gcloud, openstack, azure
-# direnv, env_var, crytal, custom, sudo
-# jobs, status, container, shell
-
-# GIT
-# ===
-
-[git_branch]
-format = "[ $symbol$branch(:$remote_branch) ]($style)"
-symbol = "󰘬 "
-style = "fg:{background} bg:{color6}"
-
-[git_commit]
-
-[git_state]
-
-[git_metrics]
-
-[git_status]
-
-# LANGUAGES
-# =========
-
-[lua]
-symbol = '󰢱 '
-format = '[ $symbol($version )]($style)'
-style = "fg:{background} bg:{color6}"
-
-[python]
-symbol = '󰌠 '
-format = "[ $symbol($version )]($style)"
-style = "fg:{background} bg:{color6}"
-
-# MISC
-# ====
-
-[hostname]
-ssh_only = false
-style = "fg:{foreground} bg:{color8}"
-format = "[$ssh_symbol$hostname ]($style)"
-ssh_symbol = " "
-
-[os]
-style = "fg:{foreground} bg:{color8}"
-disabled = false
-
-[os.symbols]
-Arch = ' '
-Fedora = '  '
-[shell]
-disabled = false
+[env_var.SHELL]
+variable = "SHELL"
+format = '[ $env_value ]($style)'
+style = "bold fg:{foreground} bg:{color0.lighten(10%)}"
 
 [username]
-show_always = false
-format = '[$user]($style)'
-style_user = "fg:{foreground} bg:{background}"
+show_always = true
+format = '[ $user ]($style)'
+style_user = "bold fg:{foreground} bg:{color0.lighten(20%)}"
+style_root = "bold fg:{color1} bg:{color0.lighten(20%)}"
 
 [directory]
-style = "fg:{background} bg:{color4}"
-read_only = " "
-format = "[ 󰉋 $path ]($style)[$read_only]($read_only_style)"
-read_only_style = "fg:{background} bold bg:{color4}"
-
-[sudo]
-disabled = false
-symbol = " "
-style = "fg:{background} bg:{color7}"
-format = "[ $symbol]($style)"
-
-[cmd_duration]
-format = "[ 󰔚 $duration ]($style)"
-style = "fg:{background} bg:{color7}"
+format = '[ $path ]($style)'
+style = "bold fg:{foreground} bg:{color0.lighten(35%)}"
+truncation_length = 3
 
 [character]
-success_symbol = "[ 󰁔](bold white)"
-error_symbol = "[ 󰁔](bold red)"
-vimcmd_symbol = "[  󰁔](bold green)"
+success_symbol = '[❯](bold fg:{foreground})'
+error_symbol = '[❯](bold fg:{color1})'
