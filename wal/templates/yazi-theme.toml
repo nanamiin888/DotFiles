@@ -1,0 +1,48 @@
+[mgr]
+cwd = {{ fg = "{color6}" }}
+find_keyword = {{ fg = "{color3}", bold = true }}
+border_style = {{ fg = "{color8}" }}
+
+[indicator]
+current = {{ fg = "{background}", bg = "{color4}" }}
+padding = {{ open = "█", close = "█" }}
+
+[tabs]
+active = {{ fg = "{background}", bg = "{color4}", bold = true }}
+inactive = {{ fg = "{color4}", bg = "{background}" }}
+sep_inner = {{ open = "", close = "" }}
+sep_outer = {{ open = "", close = "" }}
+
+[mode]
+normal_main = {{ fg = "{background}", bg = "{color4}", bold = true }}
+normal_alt = {{ fg = "{color4}", bg = "{color0}" }}
+select_main = {{ fg = "{background}", bg = "{color2}", bold = true }}
+select_alt = {{ fg = "{color2}", bg = "{color0}" }}
+unset_main = {{ fg = "{background}", bg = "{color1}", bold = true }}
+unset_alt = {{ fg = "{color1}", bg = "{color0}" }}
+
+[status]
+sep_left = {{ open = "", close = "" }}
+sep_right = {{ open = "", close = "" }}
+
+[filetype]
+rules = [
+  {{ mime = "image/*", fg = "{color3}" }},
+  {{ mime = "{{audio,video}}/*", fg = "{color5}" }},
+  {{ url = "*/", fg = "{color4}" }},
+  {{ url = "*", fg = "{foreground}" }},
+]
+
+[icon]
+prepend_dirs = [
+  {{ name = "Desktop", text = "\uf108", fg = "{color4}" }},
+  {{ name = "Documents", text = "\uf02d", fg = "{color4}" }},
+  {{ name = "Downloads", text = "\uf019", fg = "{color4}" }},
+  {{ name = "Music", text = "\uf001", fg = "{color4}" }},
+  {{ name = "Pictures", text = "\uf03e", fg = "{color4}" }},
+  {{ name = "Public", text = "\uf0c0", fg = "{color4}" }},
+  {{ name = "Videos", text = "\uf03d", fg = "{color4}" }},
+]
+prepend_conds = [
+  {{ if = "dir", text = "\uf07b", fg = "{color4}" }},
+]
