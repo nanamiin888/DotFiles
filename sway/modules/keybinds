@@ -15,8 +15,17 @@ bindsym --to-code $mod+e exec $fm
 # Start Browser of Choice
 bindsym $mod+b exec brave-browser
 
+# Change Wallpaper
+bindsym --no-warn $mod+w exec ~/.config/sway/scripts/change_wallpaper.sh
+
 # Start Btop
 bindsym $mod+Shift+b exec $term -e btop
+
+# Start Drift
+bindsym $mod+m exec $term -e drift
+
+# Define a Word
+bindsym $mod+Shift+d exec ~/.local/bin/define
 
 # Move and Resize with mouse
 floating_modifier $mod normal
