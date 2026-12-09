@@ -1,0 +1,148 @@
+/* Catppuccin Mocha */
+@define-color crust    #11111b;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color overlay0 #6c7086;
+@define-color text     #cdd6f4;
+@define-color lavender #b4befe;
+@define-color red      #f38ba8;
+
+@define-color bar_bg  rgba(30, 30, 46, 1);
+@define-color pill_bg rgba(49, 50, 68, 0.55);
+
+* {
+    font-family: "MesloLGMNerdFont";
+    font-size: 14px;
+    font-weight: bold;   
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+.modules-left {
+    margin-left: 2px;
+}
+
+.modules-right {
+    margin-right: 2px;
+}
+
+window#waybar {
+    background: @bar_bg;
+    color: @text;
+    border: 0px solid @surface1;
+    border-radius: 0;
+}
+
+/* Shared pill look: every module gets the same border */
+#window,
+#clock,
+#cpu,
+#memory,
+#language,
+#battery,
+#bluetooth,
+#network,
+#pulseaudio,
+#tray {
+    background: @pill_bg;
+    color: @text;
+    border: 1px solid @surface1;
+    border-radius: 0;
+    margin: 3px 2px;
+    padding: 0 8px;
+}
+
+#clock {
+    font-weight: bold;
+}
+
+/* Hover for the single-button pills */
+#cpu:hover,
+#memory:hover,
+#language:hover,
+#battery:hover,
+#bluetooth:hover,
+#network:hover,
+#pulseaudio:hover {
+    background: @surface0;
+    border-color: @lavender;
+}
+
+/* Workspaces: no container, just the buttons */
+#workspaces {
+    background: transparent;
+    border: none;
+    margin: 4px 2px;
+    padding: 0;
+}
+
+#workspaces button {
+    background-color: transparent;
+    background-image: none;
+    color: @text;
+    border: 1px solid transparent;
+    border-radius: 0;
+    min-width: 16px;
+    padding: 0 4px;
+    margin: 0px 1px;
+}
+
+#workspaces button.empty {
+    color: @overlay0;
+}
+
+/* Small square in the top-left corner of workspaces that have windows */
+#workspaces button:not(.empty) {
+    background-image: linear-gradient(@lavender, @lavender);
+    background-repeat: no-repeat;
+    background-size: 4px 4px;
+    background-position: 3px 3px;
+}
+
+#workspaces button:hover {
+    background-color: @surface0;
+    border-color: @surface1;
+    color: @text;
+}
+
+/* Focused: square outline with a subtle fill */
+#workspaces button.focused,
+#workspaces button.focused:hover {
+    background-color: rgba(180, 190, 254, 0.15);
+    border-color: @lavender;
+    color: @text;
+    font-weight: bold;
+}
+
+#workspaces button.focused:not(.empty) {
+    background-image: linear-gradient(@lavender, @lavender);
+}
+
+#workspaces button.urgent {
+    background-color: @red;
+    color: @crust;
+}
+
+/* Tray */
+#tray {
+    padding: 0 6px;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* Tooltips */
+tooltip {
+    background: @bar_bg;
+    border: 1px solid @surface1;
+    border-radius: 0;
+}
+
+tooltip label {
+    color: @text;
+    padding: 2px 4px;
+}
