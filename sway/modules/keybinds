@@ -13,7 +13,22 @@ bindsym --to-code $mod+d exec $menu
 bindsym --to-code $mod+e exec $fm
 
 # Start Browser of Choice
-bindsym $mod+b exec brave-browser
+bindsym $mod+b exec helium
+
+# Change font to JetBrainsNerd
+bindsym $mod+ctrl+j exec ~/.config/sway/scripts/set-font-jetbrains.sh
+
+# Change font to NotoSansMNerd
+bindsym $mod+ctrl+t exec ~/.config/sway/scripts/set-font-noto.sh
+
+# Change font to MartianMono
+bindsym $mod+ctrl+m exec ~/.config/sway/scripts/set-font-martian.sh
+
+# Change font to GoMonoNerd
+bindsym $mod+ctrl+g exec ~/.config/sway/scripts/set-font-gomono.sh
+
+# Reload pywal
+#bindsym $mod+Shift+w exec ~/.local/bin/wal -n -R
 
 # Change Wallpaper
 bindsym --no-warn $mod+w exec ~/.config/sway/scripts/change_wallpaper.sh
@@ -22,7 +37,7 @@ bindsym --no-warn $mod+w exec ~/.config/sway/scripts/change_wallpaper.sh
 bindsym $mod+Shift+b exec $term -e btop
 
 # Start Drift
-bindsym $mod+m exec $term -e drift
+#bindsym $mod+m exec drift
 
 # Define a Word
 bindsym $mod+Shift+d exec ~/.local/bin/define
@@ -40,7 +55,7 @@ bindsym --to-code $mod+Shift+m exec swaymsg exit
 bindsym --to-code $mod+Shift+n exec swaylock & swayidle timeout 1 'swaymsg "output * power off"' resume 'swaymsg "output * power on"; pkill -x -n swayidle'
 
 # Control center
-bindsym --to-code $mod+v exec foot --class control_center -e $HOME/.config/sway/scripts/control_center.sh
+bindsym --to-code $mod+v exec alacritty --class control_center -e $HOME/.config/sway/scripts/control_center.sh
 
 # Moving around
 
@@ -112,10 +127,10 @@ bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@
 #bindsym --locked XF86MonBrightnessUp exec brightnessctl set 10%+
 
 # Special key to capture the screen
-bindsym Print exec grim ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
+bindsym Print exec flameshot gui
 
 # Special key + mod to capture region of the screen
-bindsym $mod+Print exec grim -g "$(slurp)" ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
+bindsym $mod+Print exec flameshot full -p ~/Pictures
 
 # Fallback key to capture the screen
 #bindsym $mod+0 exec grim - | wl-copy

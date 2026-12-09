@@ -1,10 +1,42 @@
 #!/bin/bash
+# Catppuccin Mocha
+mauve='#cba6f7'
+red='#f38ba8'
+peach='#fab387'
+yellow='#f9e2af'
+green='#9ad6cc'
+teal='#94e2d5'
+sky='#89dceb'
+blue='#89b4fa'
+lavender='#b4befe'
+text='#cdd6f4'
+overlay0='#6c7086'
+
+sep="<span foreground='$overlay0'> | </span>"
+
 prev_total=0
 prev_idle=0
+
+echo '{"version":1,"click_events":true}'
+echo '['
+
+# Click handler: middle = play/pause
+exec 3<&0
+while read -r line; do
+    line=${line#,}
+    [[ $line == \{* ]] || continue
+    IFS=$'\t' read -r name button player < <(
+        jq -r '[.name, .button, .instance] | @tsv' <<< "$line")
+    [[ $name == media ]] || continue
+    case $button in
+        2) playerctl -p "$player" play-pause ;;
+    esac
+done <&3 &
+
 while true; do
 
     # Time
-    time=$(date +'%H:%M')
+    time=$(date +'%I:%M %p')
 
     # Date
     date=$(date +'%A,%b %d')
@@ -13,53 +45,69 @@ while true; do
     volume_output=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
     volume_converted=$(echo "$volume_output" | awk '{print int($2 * 100)}')
     if echo "$volume_output" | grep -q "\[MUTED\]"; then
-        volume_icon="󰝟"
+        volume_icon=""
     else
-        volume_icon="󱄠"
+        volume_icon=""
     fi
     volume="$volume_icon ${volume_converted}%"
 
-    # RAM
-    ram_usage=$(free -b | awk '/Mem:/ {printf "%.2fGB\n", ($2-$7)/1024^3}')
-    ram="$ram_usage"
+  # RAM
+    ram_used=$(free -b | awk '/Mem:/ {printf "%.2fGB", ($2-$7)/1024^3}')
+    ram=" ${ram_used}"
 
     # CPU
-   read -r _ u n s i w irq sirq st _ < /proc/stat
-   idle=$((i + w))
-   total=$((u + n + s + i + w + irq + sirq + st))
-   diff_total=$((total - prev_total))
-   diff_idle=$((idle - prev_idle))
-   if [ "$diff_total" -gt 0 ]; then
-      cpu_usage=$(( 100 * (diff_total - diff_idle) / diff_total ))
-   else
-      cpu_usage=0
-   fi
+    read -r _ u n s i w irq sirq st _ < /proc/stat
+    idle=$((i + w))
+    total=$((u + n + s + i + w + irq + sirq + st))
+    diff_total=$((total - prev_total))
+    diff_idle=$((idle - prev_idle))
+    if [ "$diff_total" -gt 0 ]; then
+        cpu_usage=$(( 100 * (diff_total - diff_idle) / diff_total ))
+    else
+        cpu_usage=0
+    fi
     prev_total=$total
     prev_idle=$idle
-    cpu="󰍛 ${cpu_usage}%"
+    cpu=" ${cpu_usage}%"
 
     # Status
     if nmcli -t -f TYPE,STATE device | grep -q '^wifi:connected$'; then
-        wifi="󰤥"
+        wifi=""
     else
         wifi="󰤮"
     fi
     status="$wifi"
 
-   # Media
-   media=""
-   while read -r p; do
-    [[ "$(playerctl -p "$p" status 2>/dev/null)" == "Playing" ]] || continue
-    track=$(playerctl -p "$p" metadata --format '{{title}} - {{artist}}' 2>/dev/null)
-    media="󰲸 ${track:0:40}"
-    break
-  done < <(playerctl -l 2>/dev/null)
+    # Media
+    media=""
+    player=""
+    while read -r p; do
+        s=$(playerctl -p "$p" status 2>/dev/null)
+        if [[ $s == Playing ]]; then
+            player=$p icon="󰐊"
+            break
+        elif [[ $s == Paused && -z $player ]]; then
+            player=$p icon="󰏤"
+        fi
+    done < <(playerctl -l 2>/dev/null)
 
-  # Weather
-#  weather=$(< /tmp/weather)
+    if [[ -n $player ]]; then
+        track=$(playerctl -p "$player" metadata --format '{{title}} - {{artist}}' 2>/dev/null)
+        (( ${#track} > 40 )) && track="${track:0:37}..."
+        media="$icon $track"
+    fi
+
+   #Weather
+    #weather=$(< /tmp/weather)
 
     # Output
-    echo "${media:+$media  }$cpu  $ram  $volume  $date  $time  $status  "
-    sleep 1
+rest="${media:+$sep}<span foreground='$peach'>$cpu</span>$sep<span foreground='$green'>$ram</span>$sep<span foreground='$mauve'>$volume</span>$sep<span foreground='$blue'>$date</span>  <span foreground='$red'>$time</span> "
+jq -cn --arg m "$media" --arg p "$player" --arg r "$rest" --arg c "$lavender" \
+  '[ {name:"media", instance:$p, full_text:$m, color:$c,
+      separator:false, separator_block_width:0},
+     {name:"rest", full_text:$r, markup:"pango",
+      separator:false, separator_block_width:0} ]'
+    echo ','
 
+    sleep 1
 done

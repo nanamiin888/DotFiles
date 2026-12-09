@@ -8,7 +8,7 @@ set $up k
 set $right l
 
 # Terminal
-set $term foot
+set $term alacritty
 
 # App launcher
 set $menu fuzzel --config=$HOME/.config/fuzzel/fuzzel.ini

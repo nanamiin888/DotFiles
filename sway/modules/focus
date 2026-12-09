@@ -1,7 +1,34 @@
-gaps inner 8
-gaps outer 8
-default_border pixel 2
-default_floating_border pixel 2
-titlebar_padding 8 2
-titlebar_border_thickness 2
+# Gaps between windows
+ gaps inner 4
+ gaps outer 0
+
+# Corner stuff
+# corner_radius 0
+
+# Blur stuff
+# blur enable
+# blur_xray disable
+# blur_passes 2
+# blur_radius 3
+
+# Special blur stuff
+# layer_effects "panel" blur enable
+# layer_effects "panel" blur_ignore_transparent enable
+# layer_effects "waybar" "blur enable; blur_ignore_transparent enable"
+
+ #layer_effects "launcher" { 
+ # blur enable
+  #blur_ignore_transparent enable
+ #}
+
+# Animation stuff
+ #animation_duration_ms 400
+
+# Border Stuff
+ default_border pixel 1
+ default_floating_border pixel 2
+
+# Titlebar stuff
+#titlebar_padding 8 2
+#titlebar_border_thickness 2
 #title_align center

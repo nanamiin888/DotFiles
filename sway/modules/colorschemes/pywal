@@ -1,10 +1,9 @@
 
-seat * xcursor_theme "Hackneyed-Dark-24px" 20
+seat * xcursor_theme "Mocu-White-Right" 24
 
 exec_always {
     gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
     gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
-    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 
 }
 
 include $HOME/.config/sway/modules/focus
@@ -18,19 +17,25 @@ client.urgent           $color1     $color1       $background $color1     $color
 
 include $HOME/.config/sway/modules/wallpaper
 
-font pango:GoMonoNerdFont 12
+font pango:MesloLGMNerdFont 12
+
+set $color16 #191a2c
+set $color17 #9399b2
 
 bar {
-    pango_markup enabled
-    position top
-    status_command $HOME/.config/sway/scripts/statusbar.sh
-
-    colors {
-        statusline $foreground
-        background $backgroundd9
-        focused_workspace  $color4        $color4        $background
-        active_workspace   $backgroundd9  $backgroundd9  $foreground
-        inactive_workspace $backgroundd9  $backgroundd9  $foreground
-        urgent_workspace   $color1        $color1        $background
-    }
+ #   height 24
+  #  font pango:JetBrainsMonoNerdFont Bold 12
+  swaybar_command waybar
+   # pango_markup enabled
+    #position top
+    #status_command $HOME/.config/sway/scripts/statusbar.sh
+    #colors {
+     #   statusline $foreground
+      #  background $backgroundd9
+       # focused_workspace  $color16       $color16       $color4
+        #active_workspace   $backgroundd9  $backgroundd9  $foreground
+        #inactive_workspace $backgroundd9  $backgroundd9  $color17
+        #urgent_workspace   $color1        $color1        $background
+   # }
 }
+#exec_always pkill waybar; waybar

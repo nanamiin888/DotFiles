@@ -1,5 +1,9 @@
 #!/bin/bash
-"$HOME/.local/bin/wal" -n -i "$1" || exit 1
+if [[ -f "$1" ]]; then
+    "$HOME/.local/bin/wal" -n -i "$1" || exit 1
+else
+    "$HOME/.local/bin/wal" -n --theme "$1" || exit 1
+fi
 c="$HOME/.cache/wal"
 cp "$c/foot.ini" "$HOME/.config/foot/colors.ini"
 cp "$c/fuzzel.ini" "$HOME/.config/fuzzel/fuzzel.ini"
@@ -17,9 +21,9 @@ for d in "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"; do
 done
 thunar -q
 
-s="$HOME/.config/starship.toml"
-grep -q pywal-generated "$s" || cp "$s" "$s.orig"
-cp "$c/starship.toml" "$s"
+#s="$HOME/.config/starship.toml"
+#grep -q pywal-generated "$s" || cp "$s" "$s.orig"
+#cp "$c/starship.toml" "$s"
 
 cp "$c/swaylock-config" "$HOME/.config/swaylock/config"
 
