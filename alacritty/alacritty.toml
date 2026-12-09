@@ -1,0 +1,16 @@
+[general]
+import = ["~/.cache/wal/colors-alacritty.toml"]
+
+[font]
+normal = {family = "MesloLGMNerdFont", style = "Regular"}
+size = 13
+
+[cursor]
+style = { shape = "Underline", blinking = "Always" }
+unfocused_hollow = true
+thickness = 0.15
+
+[window]
+opacity = 0.85
+padding = { x = 4, y = 4 }
+dynamic_padding = true
