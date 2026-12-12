@@ -12,10 +12,10 @@ on-button-right=dismiss-all
 
 # Style
 font=MesloLGMNerdFont 13
-background-color=#1e1e2ed9
-text-color=#cdd6f4ff
-border-color=#b4befeff
-border-size=2
+background-color=#2e3440d9
+text-color=#d8dee9ff
+border-color=#81A1C1ff
+border-size=1
 border-radius=0
 width=400
 height=800

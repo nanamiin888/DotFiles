@@ -1,53 +1,43 @@
 format = """
-[](#3e4757)\
-$os\
+[](#3B4252)\
+$python\
 $username\
-[█](bg:#3e4757 fg:#3e4757)\
+[](bg:#434C5E fg:#3B4252)\
 $directory\
-[](fg:#4c556a bg:#4c556a)\
+[](fg:#434C5E bg:#4C566A)\
 $git_branch\
 $git_status\
-[█](fg:#4c556a bg:#63708a)\
+[](fg:#4C566A bg:#86BBD8)\
 $c\
 $elixir\
 $elm\
 $golang\
-$gradle\
 $haskell\
 $java\
 $julia\
 $nodejs\
 $nim\
 $rust\
-$scala\
-[█](fg:#63708a bg:#7b8aa8)\
+[](fg:#86BBD8 bg:#06969A)\
 $docker_context\
-[█](fg:#7b8aa8 bg:#5E81AC)\
+[](fg:#06969A bg:#33658A)\
 $time\
-[ ](fg:#8fbcbb)\
+[ ](fg:#33658A)\
 """
-
+command_timeout = 5000
 # Disable the blank line at the start of the prompt
 # add_newline = false
 
-# You can also replace your username with a neat symbol like   or disable this
-# and use the os module below
+# You can also replace your username with a neat symbol like  to save some space
 [username]
 show_always = true
-style_user = "bg:#3e4757"
-style_root = "bg:#3e4757"
-format = '[$user]($style)'
-disabled = false
-
-# An alternative to the username module which displays a symbol that
-# represents the current operating system
-[os]
-style = "bg:#B48EAD"
-disabled = true # Disabled by default
+style_user = "bg:#3B4252"
+style_root = "bg:#3B4252"
+format = '[$user ]($style)'
 
 [directory]
-style = "bg:#4c566a"
-format = "[ $path]($style)"
+style = "bg:#434C5E"
+format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
 
@@ -59,86 +49,82 @@ truncation_symbol = "…/"
 "Music" = " "
 "Pictures" = " "
 # Keep in mind that the order matters. For example:
-# "Important Documents" = " 󰈙 "
+# "Important Documents" = "  "
 # will not be replaced, because "Documents" was already substituted before.
 # So either put "Important Documents" before "Documents" or use the substituted version:
-# "Important 󰈙 " = " 󰈙 "
+# "Important  " = "  "
 
 [c]
 symbol = " "
-style = "bg:#63708a"
-format = '[ $symbol ($version)]($style)'
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+disabled = true
 
 [docker_context]
 symbol = " "
-style = "bg:#8FBCBB"
-format = '[ $symbol $context]($style)'
+style = "bg:#06969A"
+format = '[ $symbol $context ]($style)$path'
 
 [elixir]
 symbol = " "
-style = "bg:#81A1C1"
-format = '[ $symbol ($version)]($style)'
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
 
 [elm]
 symbol = " "
-style = "bg:#81A1C1"
+style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
 
 [git_branch]
-symbol = ""
-style = "bg:#D08770"
-format = '[ $symbol $branch]($style)'
+symbol = ""
+style = "bg:#4C566A"
+format = '[ $symbol $branch ]($style)'
 
 [git_status]
-style = "bg:#D08770"
+style = "bg:#4C566A"
 format = '[$all_status$ahead_behind ]($style)'
 
 [golang]
 symbol = " "
-style = "bg:#81A1C1"
-format = '[ $symbol ($version) ]($style)'
-
-[gradle]
-style = "bg:#81A1C1"
+style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
 
 [haskell]
 symbol = " "
-style = "bg:#81A1C1"
+style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
 
 [java]
 symbol = " "
-style = "bg:#81A1C1"
+style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
 
 [julia]
 symbol = " "
-style = "bg:#81A1C1"
+style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:#81A1C1"
+style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
 
 [nim]
-symbol = "󰆥 "
-style = "bg:#81A1C1"
+symbol = " "
+style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
+
+[python]
+style = "bg:#3B4252"
+format = '[(\($virtualenv\) )]($style)'
 
 [rust]
 symbol = ""
-style = "bg:#81A1C1"
-format = '[ $symbol ($version) ]($style)'
-
-[scala]
-symbol = " "
-style = "bg:#81A1C1"
+style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
 
 [time]
 disabled = false
 time_format = "%R" # Hour:Minute Format
-style = "bg:#8fbcbb"
-format = '[ $time](fg:#2e3440 $style)'
+style = "bg:#33658A"
+format = '[ $time ]($style)'
