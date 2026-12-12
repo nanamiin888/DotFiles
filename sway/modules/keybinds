@@ -13,7 +13,7 @@ bindsym --to-code $mod+d exec $menu
 bindsym --to-code $mod+e exec $fm
 
 # Start Browser of Choice
-bindsym $mod+b exec helium
+bindsym $mod+b exec brave-browser
 
 # Change font to JetBrainsNerd
 bindsym $mod+ctrl+j exec ~/.config/sway/scripts/set-font-jetbrains.sh

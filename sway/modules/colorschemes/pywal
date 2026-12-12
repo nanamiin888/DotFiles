@@ -1,9 +1,9 @@
 
-seat * xcursor_theme "Mocu-White-Right" 24
+seat * xcursor_theme "capitaine-cursors-light-r3" 20
 
 exec_always {
     gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
-    gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+    gsettings set org.gnome.desktop.interface gtk-theme 'Nordic-darker'
 }
 
 include $HOME/.config/sway/modules/focus

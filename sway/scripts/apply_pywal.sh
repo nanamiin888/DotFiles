@@ -6,9 +6,9 @@ else
 fi
 c="$HOME/.cache/wal"
 cp "$c/foot.ini" "$HOME/.config/foot/colors.ini"
-cp "$c/fuzzel.ini" "$HOME/.config/fuzzel/fuzzel.ini"
 cp "$c/mako-config" "$HOME/.config/mako/config"
 makoctl reload
+pkill -SIGUSR2 -x waybar
 
 for d in "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"; do
     mkdir -p "$d"

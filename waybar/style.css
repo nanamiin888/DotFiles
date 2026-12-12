@@ -1,14 +1,16 @@
-/* Catppuccin Mocha */
-@define-color crust    #11111b;
-@define-color surface0 #313244;
-@define-color surface1 #45475a;
-@define-color overlay0 #6c7086;
-@define-color text     #cdd6f4;
-@define-color lavender #b4befe;
-@define-color red      #f38ba8;
+/* Pywal */
+@import "../../.cache/wal/colors-waybar.css";
 
-@define-color bar_bg  rgba(30, 30, 46, 1);
-@define-color pill_bg rgba(49, 50, 68, 0.55);
+@define-color crust    @background;
+@define-color surface0 @color0;
+@define-color surface1 alpha(@color8, 0.7);
+@define-color overlay0 @color8;
+@define-color text     @foreground;
+@define-color lavender @color4;
+@define-color red      @color1;
+
+@define-color bar_bg  @background;
+@define-color pill_bg alpha(@color0, 0.55);
 
 * {
     font-family: "MesloLGMNerdFont";
@@ -40,6 +42,7 @@ window#waybar {
 #window,
 #clock,
 #cpu,
+#custom-gpu,
 #memory,
 #language,
 #battery,
@@ -50,7 +53,7 @@ window#waybar {
     background: @pill_bg;
     color: @text;
     border: 1px solid @surface1;
-    border-radius: 0;
+    border-radius: 6;
     margin: 3px 2px;
     padding: 0 8px;
 }
@@ -62,6 +65,7 @@ window#waybar {
 /* Hover for the single-button pills */
 #cpu:hover,
 #memory:hover,
+#custom-gpu:hover,
 #language:hover,
 #battery:hover,
 #bluetooth:hover,
@@ -80,11 +84,13 @@ window#waybar {
 }
 
 #workspaces button {
+    font-family: "Symbols Nerd Font Mono";
+    font-size: 14px;
     background-color: transparent;
     background-image: none;
     color: @text;
     border: 1px solid transparent;
-    border-radius: 0;
+    border-radius: 6;
     min-width: 16px;
     padding: 0 4px;
     margin: 0px 1px;
