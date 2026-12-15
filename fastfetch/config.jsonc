@@ -31,7 +31,7 @@
     },
     {
     "type": "shell",
-    "key": "│ └",
+    "key": "└ └",
     "keyColor": "yellow"
     },
 
@@ -62,7 +62,7 @@
     },
     {
     "type": "terminal",
-    "key": "│ └",
+    "key": "└ └",
     "keyColor": "blue"
     },
     {

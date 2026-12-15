@@ -1,5 +1,5 @@
 exec mako --config=$HOME/.config/mako/config
-exec_always autotiling
+#exec_always autotiling
 exec wl-clip-persist --clipboard regular
 exec /usr/libexec/lxqt-policykit-agent
 #exec ~/.config/sway/scripts/weather.sh

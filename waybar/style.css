@@ -10,7 +10,7 @@
 @define-color red      @color1;
 
 @define-color bar_bg  @background;
-@define-color pill_bg alpha(@color0, 0.55);
+@define-color pill_bg alpha(@color0, 0.15);
 
 * {
     font-family: "MesloLGMNerdFont";

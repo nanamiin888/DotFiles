@@ -26,7 +26,7 @@
 
 # Border Stuff
  default_border pixel 1
- default_floating_border pixel 2
+ default_floating_border pixel 1
  smart_borders on
 # smart_borders no_gaps
 
