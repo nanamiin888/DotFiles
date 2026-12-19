@@ -9,13 +9,13 @@
 @define-color lavender @color4;
 @define-color red      @color1;
 
-@define-color bar_bg  @background;
-@define-color pill_bg alpha(@color0, 0.15);
+@define-color bar_bg  alpha(@background, 1);
+@define-color pill_bg alpha(@color0, 0);
 
 * {
-    font-family: "MesloLGMNerdFont";
+    font-family: "GoMonoNerdFont";
     font-size: 14px;
-    font-weight: bold;   
+    font-weight: bold;
     min-height: 0;
     border: none;
     border-radius: 0;
@@ -41,19 +41,14 @@ window#waybar {
 /* Shared pill look: every module gets the same border */
 #window,
 #clock,
-#cpu,
 #custom-gpu,
-#memory,
 #language,
 #battery,
-#bluetooth,
-#network,
-#pulseaudio,
 #tray {
     background: @pill_bg;
     color: @text;
     border: 1px solid @surface1;
-    border-radius: 6;
+    border-radius: 4;
     margin: 3px 2px;
     padding: 0 8px;
 }
@@ -62,15 +57,58 @@ window#waybar {
     font-weight: bold;
 }
 
+/* Modules inside the combined pill */
+
+#connectivity {
+    background: @pill_bg;
+    color: @text;
+    border: 1px solid @surface1;
+    border-radius: 4px;
+    margin: 3px 2px;
+    padding: 0;
+}
+
+#connectivity #bluetooth,
+#connectivity #network,
+#connectivity #pulseaudio {
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 0 6px;
+}
+
+#connectivity #bluetooth:hover,
+#connectivity #network:hover,
+#connectivity #pulseaudio:hover {
+    background: transparent;
+    color: @lavender;
+}
+
+#usage {
+    background: @pill_bg;
+    color: @text;
+    border: 1px solid @surface1;
+    border-radius: 4px;
+    margin: 3px 2px;
+    padding: 0;
+}
+#usage #cpu,
+#usage #memory {
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 0 6px;
+}
+
+
+
+
 /* Hover for the single-button pills */
 #cpu:hover,
 #memory:hover,
 #custom-gpu:hover,
 #language:hover,
-#battery:hover,
-#bluetooth:hover,
-#network:hover,
-#pulseaudio:hover {
+#connectivity:hover {
     background: @surface0;
     border-color: @lavender;
 }
@@ -90,7 +128,7 @@ window#waybar {
     background-image: none;
     color: @text;
     border: 1px solid transparent;
-    border-radius: 6;
+    border-radius: 4;
     min-width: 16px;
     padding: 0 4px;
     margin: 0px 1px;
@@ -98,14 +136,6 @@ window#waybar {
 
 #workspaces button.empty {
     color: @overlay0;
-}
-
-/* Small square in the top-left corner of workspaces that have windows */
-#workspaces button:not(.empty) {
-    background-image: linear-gradient(@lavender, @lavender);
-    background-repeat: no-repeat;
-    background-size: 4px 4px;
-    background-position: 3px 3px;
 }
 
 #workspaces button:hover {
@@ -117,15 +147,13 @@ window#waybar {
 /* Focused: square outline with a subtle fill */
 #workspaces button.focused,
 #workspaces button.focused:hover {
-    background-color: rgba(180, 190, 254, 0.15);
+    background-color: transparent;
+    background-image: none;
     border-color: @lavender;
     color: @text;
     font-weight: bold;
 }
 
-#workspaces button.focused:not(.empty) {
-    background-image: linear-gradient(@lavender, @lavender);
-}
 
 #workspaces button.urgent {
     background-color: @red;
@@ -144,8 +172,9 @@ window#waybar {
 /* Tooltips */
 tooltip {
     background: @bar_bg;
+    font-family: GoMonoNerdFont;
     border: 1px solid @surface1;
-    border-radius: 0;
+    border-radius: 4;
 }
 
 tooltip label {
