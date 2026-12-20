@@ -6,6 +6,11 @@
 @define-color overlay0 @color8;
 @define-color text     @foreground;
 @define-color lavender @color4;
+@define-color blue   @color4;
+@define-color green  @color2;
+@define-color yellow @color3;
+@define-color purple @color5;
+@define-color cyan   @color6;
 @define-color red      @color1;
 
 @define-color bar_bg  alpha(@background, 0.85);
@@ -115,3 +120,21 @@ tooltip label {
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
 }
+
+/* Workspaces */
+#workspaces button        { color: @blue; }
+#workspaces button.empty  { color: @overlay0; }
+#workspaces button.focused,
+#workspaces button.focused:hover { color: @blue; font-weight: bold; }
+
+/* Window title */
+#window    { color: @purple; }
+
+/* Clock */
+#clock     { color: @yellow; }
+
+/* Right side */
+#pulseaudio { color: @cyan; }
+#network    { color: @purple; }
+#cpu        { color: @red; }
+#memory     { color: @green; }
