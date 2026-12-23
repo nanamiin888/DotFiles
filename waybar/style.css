@@ -11,42 +11,37 @@
 @define-color yellow @color3;
 @define-color purple @color5;
 @define-color cyan   @color6;
-@define-color red      @color1;
+@define-color red    @color1;
 
-@define-color bar_bg  alpha(@background, 0.85);
+@define-color bar_bg  alpha(@background, 1);
 @define-color pill_bg alpha(@color0, 0);
 
 * {
     border: none;
     border-radius: 0;
-    font-family: JetBrainsMonoNerdFont;
-    font-size: 16px;
+    font-family: NotoSansNerdFont;
+    font-weight: bold;
+    font-size: 15px;
     min-height: 0;
 }
 
-.modules-left {
-    margin-left: 0px;
-}
+.modules-left  { margin-left: 0px; }
+.modules-right { margin-right: 2px; }
 
-.modules-right {
-    margin-right: 2px;
-}
-
-
- window#waybar {
+window#waybar {
     background: @bar_bg;
     color: @text;
-    border: 0px solid @surface1;
+    border-bottom: 0px solid @surface1;
     border-radius: 0;
 }
-/* Workspaces: no container, just the buttons */
+
+/* ---------- Workspaces ---------- */
 #workspaces {
     background: transparent;
     border: none;
-    margin: 0px 2px;
+    margin: 2px 2px;
     padding: 0;
 }
-
 
 #workspaces button {
     font-family: "GoMonoNerdFont";
@@ -54,10 +49,11 @@
     font-weight: normal;
     background-color: transparent;
     background-image: none;
-    color: @text;
+    color: @text;                         /* normal workspaces: light text */
     min-width: 16px;
-    padding: 0 2px;
+    padding: 0 1px;
     margin: 0px 2px;
+    border-bottom: 2px solid transparent; /* reserved so nothing shifts */
 }
 
 #workspaces button.empty {
@@ -65,25 +61,27 @@
 }
 
 #workspaces button:hover {
-    background-color: @surface0;
-    border-color: @text;
-    color: @text;
+    background-color: transparent;
+    color: @cyan;
     font-weight: bold;
 }
 
+/* current workspace: teal text + underline */
 #workspaces button.focused,
 #workspaces button.focused:hover {
     background-color: transparent;
     background-image: none;
-    border-color: @text;
-    color: @text;
+    color: @cyan;
     font-weight: bold;
+    border-bottom: 2px solid @purple;
 }
+
 #workspaces button.urgent {
     background-color: @red;
     color: @crust;
 }
 
+/* ---------- Modules ---------- */
 #window,
 #clock,
 #network,
@@ -93,18 +91,58 @@
 #tray {
     background: @pill_bg;
     color: @text;
-    margin: 2px 0px;
+    margin: 2px 4px;
     padding: 0 8px;
+    border-bottom: 2px solid transparent;
 }
 
+/* Window title (no underline, like in the photo) */
+#window { 
+    color: @purple;
+    border-bottom: 2px solid @cyan;
+}
+
+/* Underlined modules: text color + matching underline */
 #clock {
+    color: @yellow;
     font-weight: bold;
+    border-bottom: 2px solid @yellow;
 }
 
+#pulseaudio {
+    color: @cyan;
+    border-bottom: 2px solid @cyan;
+}
+
+#network {
+    color: @purple;
+    border-bottom: 2px solid @purple;
+}
+
+#cpu {
+    color: @red;
+    border-bottom: 2px solid @red;
+}
+
+#memory {
+    color: @green;
+    border-bottom: 2px solid @green;
+}
+
+/* Tray */
+#tray {
+    padding: 0 4px;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* ---------- Tooltips ---------- */
 tooltip {
     background: @bar_bg;
-    font-family: GoMonoNerdFont;
-    border: 1px solid @surface1;
+    font-family: IosevkaNerdFont;
+    border: 1px solid @cyan;
     border-radius: 0;
 }
 
@@ -112,29 +150,16 @@ tooltip label {
     color: @text;
     padding: 2px 4px;
 }
-/* Tray */
+#workspaces {
+    margin: 0 2px 2px 2px;
+}
+
+#window,
+#clock,
+#network,
+#pulseaudio,
+#memory,
+#cpu,
 #tray {
-    padding: 0 6px;
+    margin: 0 5px 2px 2px;   /* top right bottom left */
 }
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-}
-
-/* Workspaces */
-#workspaces button        { color: @blue; }
-#workspaces button.empty  { color: @overlay0; }
-#workspaces button.focused,
-#workspaces button.focused:hover { color: @blue; font-weight: bold; }
-
-/* Window title */
-#window    { color: @purple; }
-
-/* Clock */
-#clock     { color: @yellow; }
-
-/* Right side */
-#pulseaudio { color: @cyan; }
-#network    { color: @purple; }
-#cpu        { color: @red; }
-#memory     { color: @green; }
