@@ -1,32 +1,33 @@
 # Gaps between windows
- gaps inner 2
- gaps outer 0
- smart_gaps on
+ gaps inner 4
+ gaps outer 14
+ smart_gaps off
+ 
 # Corner stuff
-# corner_radius 0
+ corner_radius 4  
 
 # Blur stuff
-# blur enable
-# blur_xray disable
-# blur_passes 2
-# blur_radius 3
+ #blur enable
+ #blur_xray disable
+ #blur_passes 2
+ #blur_radius 3
 
 # Special blur stuff
 # layer_effects "panel" blur enable
 # layer_effects "panel" blur_ignore_transparent enable
 # layer_effects "waybar" "blur enable; blur_ignore_transparent enable"
 
- #layer_effects "launcher" { 
+# layer_effects "launcher" { 
  # blur enable
   #blur_ignore_transparent enable
  #}
 
 # Animation stuff
- #animation_duration_ms 400
+# animation_duration_ms 400
 
 # Border Stuff
- default_border pixel 1
- default_floating_border pixel 1
+ default_border pixel 2
+ default_floating_border pixel 2
  smart_borders on
 # smart_borders no_gaps
 

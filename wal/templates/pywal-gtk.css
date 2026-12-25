@@ -12,8 +12,11 @@
 @define-color card_fg_color {foreground};
 @define-color accent_color {color4};
 @define-color accent_bg_color {color4};
-@define-color accent_fg_color {background}
+@define-color accent_fg_color {background};
 
+/* {{
+    border-radius: 0px;
+}}*/
 
 messagedialog,
 messagedialog.background,

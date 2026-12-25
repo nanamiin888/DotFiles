@@ -2,7 +2,7 @@
 # set-font.sh - switch sway/pywal, fuzzel, mako, alacritty and GTK fonts to GoMonoNerdFont
 set -euo pipefail
 
-FONT="MesloLGMNerdFont"
+FONT="IosevkaNerdFont"
 
 SWAY_FILE="$HOME/.config/sway/modules/colorschemes/pywal"
 FUZZEL_FILE="$HOME/.config/wal/templates/fuzzel.ini"

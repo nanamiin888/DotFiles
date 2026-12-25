@@ -1,0 +1,32 @@
+# Other
+daemonize
+
+# Indicator
+indicator-radius=75
+indicator-thickness=10
+hide-keyboard-layout
+
+
+# Font
+font=IosevkaNerdFont
+font-size=30
+
+# Colors
+
+color=2e3440
+inside-color=2e3440ff
+ring-color=81A1C1
+line-color=2e3440
+separator-color=2e3440
+text-color=d8dee9
+key-hl-color=a3be8c
+bs-hl-color=bf616a
+inside-clear-color=2e3440ff
+ring-clear-color=ebcb8b
+text-clear-color=d8dee9
+inside-ver-color=2e3440ff
+ring-ver-color=88c0d0
+text-ver-color=d8dee9
+inside-wrong-color=2e3440ff
+ring-wrong-color=bf616a
+text-wrong-color=d8dee9

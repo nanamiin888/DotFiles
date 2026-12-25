@@ -19,20 +19,21 @@
 * {
     border: none;
     border-radius: 0;
-    font-family: NotoSansNerdFont;
-    font-weight: bold;
+    font-family: Adwaita Sans;
+/*    font-weight: bold;*/
     font-size: 15px;
     min-height: 0;
 }
 
-.modules-left  { margin-left: 0px; }
+.modules-left  { margin-left: 2px; }
+
 .modules-right { margin-right: 2px; }
 
 window#waybar {
     background: @bar_bg;
     color: @text;
     border-bottom: 0px solid @surface1;
-    border-radius: 0;
+    border-radius: 0; 
 }
 
 /* ---------- Workspaces ---------- */
@@ -151,7 +152,7 @@ tooltip label {
     padding: 2px 4px;
 }
 #workspaces {
-    margin: 0 2px 2px 2px;
+    margin: 0 2px 1px 2px;
 }
 
 #window,

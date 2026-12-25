@@ -3,7 +3,6 @@
     "position": "top",
     "height": 24,
     "spacing": 0,
-
     "modules-left": [
         "sway/workspaces", "sway/window"
     ],

@@ -1,22 +1,41 @@
 add_newline = true
-format = '$hostname$username$directory $character'
+palette = "wal"
+
+format = """
+$hostname\
+$username\
+$directory\
+$character"""
 
 [hostname]
 ssh_only = false
-format = '[ $hostname ]($style)'
-style = "fg:{foreground} bg:{color0.lighten(10%)}"
+format = "[](fg:nord1)[ $hostname ](bg:nord1 fg:nord4)"
+trim_at = "."
+disabled = false
 
 [username]
 show_always = true
-format = '[ $user ]($style)'
-style_user = "fg:{foreground} bg:{color0.lighten(20%)}"
-style_root = "fg:{color1} bg:{color0.lighten(20%)}"
+style_user = "bg:nord2 fg:nord4"
+style_root = "bg:nord2 fg:nord11"
+format = "[](fg:nord1 bg:nord2)[ $user ]($style)"
 
 [directory]
-format = '[ $path ]($style)'
-style = "fg:{foreground} bg:{color0.lighten(35%)}"
+style = "bg:nord3 fg:nord6"
+format = "[](fg:nord2 bg:nord3)[ $path ]($style)[](fg:nord3)"
 truncation_length = 3
+truncate_to_repo = false
 
 [character]
-success_symbol = '[❯](bold fg:{foreground})'
-error_symbol = '[❯](bold fg:{color1})'
+format = " $symbol "
+success_symbol = "[❯](bold nord12)"
+error_symbol = "[❯](bold nord11)"
+
+[palettes.wal]
+nord0  = "{background}"
+nord1  = "{color4}"
+nord2  = "{color5}"
+nord3  = "{color6}"
+nord4  = "{background}"
+nord6  = "{background}"
+nord11 = "{color1}"
+nord12 = "{color3}"

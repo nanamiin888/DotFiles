@@ -1,110 +1,65 @@
-
 {
-"$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-"logo": {
-},
-"display": {
-"separator": " 󰑃  "
-},
-"modules": [
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": { "type": "none" },
+  "display": {
+    "separator": " ",
+    "size": { "binaryPrefix": "iec", "maxPrefix": "MB" }
+  },
+  "modules": [
     "break",
-    {
-    "type": "os",
-    "key": " DISTRO",
-    "keyColor": "yellow"
-    },
-    {
-    "type": "kernel",
-    "key": "│ ├",
-    "keyColor": "yellow"
-    },
-    {
-    "type": "packages",
-    "key": "│ ├󰏖",
-    "keyColor": "yellow"
-    },
-    {
-    "type": "command",
-    "key": "│ ├",
-    "keyColor": "yellow",
-    "text": "birth_install=$(stat -c %W / 2>/dev/null || stat -f %B / 2>/dev/null || echo 0); case $birth_install in ''|0|-1) echo unknown;; *) current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days;; esac"
-    },
-    {
-    "type": "shell",
-    "key": "└ └",
-    "keyColor": "yellow"
-    },
+    { "type": "custom", "format": "{#38;2;143;188;187}     __          _ " },
+    { "type": "custom", "format": "{#38;2;136;192;208}    / _| ___  __| | ___  _ _  __ _ " },
+    { "type": "custom", "format": "{#38;2;129;161;193}   |  _|/ -_)/ _` |/ _ \\| '_|/ _` |" },
+    { "type": "custom", "format": "{#38;2;94;129;172}   |_|  \\___|\\__,_|\\___/|_|  \\__,_|" },
+    "break",
 
     {
-    "type": "wm",
-    "key": " DE/WM",
-    "keyColor": "blue"
+      "type": "title",
+      "key": "  {#38;2;143;188;187}\uf007  user    ",
+      "format": "{user-name}",
+      "outputColor": "38;2;143;188;187"
     },
     {
-    "type": "wmtheme",
-    "key": "│ ├󰉼",
-    "keyColor": "blue"
+      "type": "os",
+      "key": "  {#38;2;140;190;196}\uf30a  distro  ",
+      "format": "{pretty-name}",
+      "outputColor": "38;2;140;190;196"
     },
     {
-    "type": "icons",
-    "key": "│ ├󰀻",
-    "keyColor": "blue"
+      "type": "kernel",
+      "key": "  {#38;2;137;191;205}\uf109  kernel  ",
+      "format": "{release}",
+      "outputColor": "38;2;137;191;205"
     },
     {
-        "type": "cursor",
-        "key": "│ ├",
-        "keyColor": "blue",
+      "type": "uptime",
+      "key": "  {#38;2;134;183;204}\uf017  uptime  ",
+      "outputColor": "38;2;134;183;204"
     },
     {
-        "type": "terminalfont",
-        "key": "│ ├",
-        "keyColor": "blue",
+      "type": "command",
+      "key": "  {#38;2;131;170;197}\uf073  os age  ",
+      "text": "echo \"$(( ($(date +%s) - $(stat -c %W /)) / 86400 )) days\"",
+      "outputColor": "38;2;131;170;197"
     },
     {
-    "type": "terminal",
-    "key": "└ └",
-    "keyColor": "blue"
+      "type": "shell",
+      "key": "  {#38;2;124;156;190}\uf120  shell   ",
+      "format": "{pretty-name}",
+      "outputColor": "38;2;124;156;190"
     },
     {
-    "type": "host",
-    "key": "󰌢 SYSTEM",
-    "keyColor": "green"
+      "type": "packages",
+      "key": "  {#38;2;109;143;181}\uf487  pkgs    ",
+      "format": "{all}",
+      "outputColor": "38;2;109;143;181"
     },
     {
-    "type": "cpu",
-    "key": "│ ├󰻠",
-    "keyColor": "green"
+      "type": "memory",
+      "key": "  {#38;2;94;129;172}\uf2db  memory  ",
+      "format": "{used} | {total}",
+      "outputColor": "38;2;94;129;172"
     },
-    {
-    "type": "gpu",
-    "key": "│ ├󰻑",
-    "format": "{2}",
-    "keyColor": "green"
-    },
-    {
-    "type": "display",
-    "key": "│ ├󰍹",
-    "keyColor": "green",
-    "compactType": "original-with-refresh-rate"
-    },
-    {
-    "type": "memory",
-    "key": "│ ├󰾆",
-    "keyColor": "green"
-    },
-    {
-    "type": "swap",
-    "key": "│ ├󰓡",
-    "keyColor": "green"
-    },
-    {
-    "type": "uptime",
-    "key": "└ └󰅐",
-    "keyColor": "green"
-    },
-    {
-    "type": "custom",
-    "format": "\u001b[90m  \u001b[31m  \u001b[32m  \u001b[33m  \u001b[34m  \u001b[35m  \u001b[36m  \u001b[37m  \u001b[38m  \u001b[38m  \u001b[37m  \u001b[36m  \u001b[35m  \u001b[34m  \u001b[33m  \u001b[32m  \u001b[31m  \u001b[90m "
-    },
-    ]
+    "break"
+  ]
 }

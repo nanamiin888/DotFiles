@@ -113,7 +113,7 @@ inactiveBlend={background.rgb}
 inactiveForeground={foreground.rgb}
 
 [General]
-font=NotoSansM Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-menuFont=NotoSansM Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-toolBarFont=NotoSansM Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-smallestReadableFont=NotoSansM Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+font=IosevkaNerdFont,14,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=IosevkaNerdFont,14,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=IosevkaNerdFont,14,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=IosevkaNerdFont,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
