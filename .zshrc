@@ -1,6 +1,6 @@
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME=""
-plugins=(git sudo extract command-not-found colored-man-pages zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(git sudo extract history-substring-search command-not-found colored-man-pages zsh-autosuggestions zsh-syntax-highlighting)
 source $ZSH/oh-my-zsh.sh
 #fpath+=("$HOME/.zsh/pure")
 #autoload -U promptinit; promptinit
@@ -8,13 +8,14 @@ source $ZSH/oh-my-zsh.sh
 #zstyle :prompt:pure:path color 'bold'
 #prompt_newline='%666v'
 #PROMPT=" $PROMPT"
-
+PROMPT='%F{blue}%n@%m%f %F{magenta}%~%f %# '
 # PATH
 typeset -U path
 path=("$HOME/.cargo/bin" "$HOME/.local/bin" "$HOME/bin" $path)
 
 export EDITOR=nvim
 export VISUAL=nvim
+#export STARSHIP_CONFIG=~/.cache/wal/starship.toml
 bindkey -e
 
 # History
@@ -33,7 +34,7 @@ function y() {
 }
 
 # Tools (after OMZ and bindkey)
-eval "$(starship init zsh)"
+#eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 source <(fzf --zsh)
 
@@ -44,10 +45,10 @@ alias dnfi='sudo dnf in'
 alias dnfr='sudo dnf rm'
 alias upd='sudo dnf up --refresh'
 alias updf='flatpak update'
-alias ls='eza --color=auto --icons=auto'
-alias eza='eza --color=auto --icons=auto'
+alias ls='eza --color=auto --icons=auto -a'
+alias eza='eza --color=auto --icons=auto -a'
 alias ll='eza -l'
 alias la='eza -lah'
 alias lt='eza -T'
 alias v='nvim'
-fastfetch
+ff
