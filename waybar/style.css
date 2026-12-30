@@ -10,7 +10,7 @@
 @define-color green  @color2;
 @define-color yellow @color3;
 @define-color purple @color5;
-@define-color cyan   @color6;
+@define-color cyan   @color4;
 @define-color red    @color1;
 
 @define-color bar_bg  alpha(@background, 1);
@@ -19,7 +19,7 @@
 * {
     border: none;
     border-radius: 0;
-    font-family: Adwaita Sans;
+    font-family: Noto Sans;
 /*    font-weight: bold;*/
     font-size: 15px;
     min-height: 0;
@@ -52,7 +52,7 @@ window#waybar {
     background-image: none;
     color: @text;                         /* normal workspaces: light text */
     min-width: 16px;
-    padding: 0 1px;
+    padding: 0 0px;
     margin: 0px 2px;
     border-bottom: 2px solid transparent; /* reserved so nothing shifts */
 }
@@ -93,42 +93,17 @@ window#waybar {
     background: @pill_bg;
     color: @text;
     margin: 2px 4px;
-    padding: 0 8px;
+    padding: 0 4px;
     border-bottom: 2px solid transparent;
 }
 
-/* Window title (no underline, like in the photo) */
-#window { 
-    color: @purple;
-    border-bottom: 2px solid @cyan;
-}
-
-/* Underlined modules: text color + matching underline */
-#clock {
-    color: @yellow;
-    font-weight: bold;
-    border-bottom: 2px solid @yellow;
-}
-
-#pulseaudio {
-    color: @cyan;
-    border-bottom: 2px solid @cyan;
-}
-
-#network {
-    color: @purple;
-    border-bottom: 2px solid @purple;
-}
-
-#cpu {
-    color: @red;
-    border-bottom: 2px solid @red;
-}
-
-#memory {
-    color: @green;
-    border-bottom: 2px solid @green;
-}
+/* Module text colors (no underlines) */
+#window     { color: @text; }
+#clock      { color: @yellow; }
+#pulseaudio { color: @cyan; }
+#network    { color: @purple; }
+#cpu        { color: @red; }
+#memory     { color: @green; }
 
 /* Tray */
 #tray {

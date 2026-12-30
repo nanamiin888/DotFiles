@@ -1,19 +1,19 @@
 {
     "layer": "top",
-    "position": "top",
-    "height": 24,
+    "position": "bottom",
+    "height": 28,
     "spacing": 0,
     "modules-left": [
-        "sway/workspaces", "sway/window"
+        "sway/workspaces"
     ],
     "modules-center": [
-        "clock"
+        "sway/window"
     ],
     "modules-right": [
         "pulseaudio",
-        "network",
         "cpu",
         "memory",
+        "clock",
         "tray"
     ],
 
@@ -32,13 +32,13 @@
     
     "sway/window": {
         "format": "{title}",
-        "max-length": 40,
+        "max-length": 60,
         "tooltip": false
     },
     
     "clock": {
-        "format": "{:%a %d %b - %I:%M %p}",
-        "tooltip-format": "<tt>{calendar}</tt>"
+        "format": "{:%d %b | %H:%M}",
+          "tooltip-format": "Hey There"
     },
 
     "pulseaudio": {
