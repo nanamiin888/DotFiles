@@ -1,65 +1,32 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-  "logo": { "type": "none" },
+   "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo_fedora.txt",
+    "color": { "1": "34" },
+    "padding": { "top": 0, "left": 0, "right": 4 }
+  },
   "display": {
     "separator": " ",
-    "size": { "binaryPrefix": "iec", "maxPrefix": "MB" }
+    "key": { "width": 8 },
+    "color": { "keys": "1;34" },
+    "size": { "binaryPrefix": "iec", "maxPrefix": "MB", "ndigits": 0 }
   },
-  "modules": [
-    "break",
-    { "type": "custom", "format": "{#38;2;143;188;187}     __          _ " },
-    { "type": "custom", "format": "{#38;2;136;192;208}    / _| ___  __| | ___  _ _  __ _ " },
-    { "type": "custom", "format": "{#38;2;129;161;193}   |  _|/ -_)/ _` |/ _ \\| '_|/ _` |" },
-    { "type": "custom", "format": "{#38;2;94;129;172}   |_|  \\___|\\__,_|\\___/|_|  \\__,_|" },
-    "break",
-
+  "modules": [ "break",
     {
       "type": "title",
-      "key": "  {#38;2;143;188;187}\uf007  user    ",
-      "format": "{user-name}",
-      "outputColor": "38;2;143;188;187"
+      "format": "{#1;35}{user-name}@{host-name}"
     },
-    {
-      "type": "os",
-      "key": "  {#38;2;140;190;196}\uf30a  distro  ",
-      "format": "{pretty-name}",
-      "outputColor": "38;2;140;190;196"
-    },
-    {
-      "type": "kernel",
-      "key": "  {#38;2;137;191;205}\uf109  kernel  ",
-      "format": "{release}",
-      "outputColor": "38;2;137;191;205"
-    },
-    {
-      "type": "uptime",
-      "key": "  {#38;2;134;183;204}\uf017  uptime  ",
-      "outputColor": "38;2;134;183;204"
-    },
+    { "type": "os", "key": "os", "format": "{name}" },
+    { "type": "kernel", "key": "kernel", "format": "{release}" },
+    { "type": "uptime", "key": "uptime" },
     {
       "type": "command",
-      "key": "  {#38;2;131;170;197}\uf073  os age  ",
-      "text": "echo \"$(( ($(date +%s) - $(stat -c %W /)) / 86400 )) days\"",
-      "outputColor": "38;2;131;170;197"
+      "key": "os age",
+      "text": "echo \"$(( ($(date +%s) - $(stat -c %W /)) / 86400 )) Days\""
     },
-    {
-      "type": "shell",
-      "key": "  {#38;2;124;156;190}\uf120  shell   ",
-      "format": "{pretty-name}",
-      "outputColor": "38;2;124;156;190"
-    },
-    {
-      "type": "packages",
-      "key": "  {#38;2;109;143;181}\uf487  pkgs    ",
-      "format": "{all}",
-      "outputColor": "38;2;109;143;181"
-    },
-    {
-      "type": "memory",
-      "key": "  {#38;2;94;129;172}\uf2db  memory  ",
-      "format": "{used} | {total}",
-      "outputColor": "38;2;94;129;172"
-    },
-    "break"
+    { "type": "packages", "key": "pkgs", "format": "{all}" },
+    { "type": "shell", "key": "shell", "format": "{pretty-name}" },
+    { "type": "memory", "key": "memory", "format": "{used} / {total}" }
   ]
 }

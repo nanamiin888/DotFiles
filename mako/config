@@ -11,14 +11,14 @@ on-button-middle=dismiss
 on-button-right=dismiss-all
 
 # Style
-font=MesloLGMNerdFont 13
-background-color=#2e3440d9
-text-color=#d8dee9ff
-border-color=#81A1C1ff
-border-size=1
+font=IosevkaNerdFont 15
+background-color=#0b0b11d9
+text-color=#c0caf5ff
+border-color=#7aa2f7ff
+border-size=2
 border-radius=0
 width=400
-height=800
+height=200
 margin=5
 padding=5
 icons=0
