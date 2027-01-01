@@ -1,4 +1,4 @@
-for_window [app_id="control_center"] floating enable, resize set 400 470
+for_window [app_id="control_center"] floating enable, resize set 300 380
 for_window [title="Rename.*"] floating enable
 for_window [app_id="waypaper"] floating enable
 for_window [app_id="lxqt-policykit-agent"] floating enable

@@ -1,141 +1,105 @@
-@import "../../.cache/wal/colors-waybar.css";
-
-@define-color crust    @background;
-@define-color surface0 @color0;
-@define-color surface1 alpha(@color8, 0.7);
-@define-color overlay0 @color8;
-@define-color text     @foreground;
-@define-color lavender @color4;
-@define-color blue   @color4;
-@define-color green  @color2;
-@define-color yellow @color3;
-@define-color purple @color5;
-@define-color cyan   @color4;
-@define-color red    @color1;
-
-@define-color bar_bg  alpha(@background, 1);
-@define-color pill_bg alpha(@color0, 0);
+@define-color bg      #0b0b11;
+@define-color line    #3b4261;
+@define-color sel     #414565;
+@define-color text    #c0caf5;
+@define-color blue    #7aa2f7;
+@define-color purple  #bb9af7;
+@define-color cyan    #0db9d7;
+@define-color red     #f7768e;
+@define-color white   #ffffff;
 
 * {
+    font-family: "NotoSansMNerdFont";
+    font-size: 16px;
+    font-weight: normal;
+    min-height: 0;
     border: none;
     border-radius: 0;
-    font-family: Noto Sans;
-/*    font-weight: bold;*/
-    font-size: 15px;
-    min-height: 0;
+    box-shadow: none;
+    color: @white;
+    text-shadow: none;
 }
-
-.modules-left  { margin-left: 2px; }
-
-.modules-right { margin-right: 2px; }
 
 window#waybar {
-    background: @bar_bg;
-    color: @text;
-    border-bottom: 0px solid @surface1;
-    border-radius: 0; 
+    background: @bg;
+    color: transparent;
+    border-bottom: 0px solid @line;
 }
 
-/* ---------- Workspaces ---------- */
-#workspaces {
-    background: transparent;
-    border: none;
-    margin: 2px 2px;
-    padding: 0;
-}
-
+/* Workspaces */
 #workspaces button {
-    font-family: "GoMonoNerdFont";
-    font-size: 14px;
-    font-weight: normal;
-    background-color: transparent;
-    background-image: none;
-    color: @text;                         /* normal workspaces: light text */
-    min-width: 16px;
-    padding: 0 0px;
-    margin: 0px 2px;
-    border-bottom: 2px solid transparent; /* reserved so nothing shifts */
-}
-
-#workspaces button.empty {
-    color: @overlay0;
+    min-width: 24px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: @purple;
 }
 
 #workspaces button:hover {
-    background-color: transparent;
-    color: @cyan;
-    font-weight: bold;
+    background: #24283b;
 }
 
-/* current workspace: teal text + underline */
-#workspaces button.focused,
-#workspaces button.focused:hover {
-    background-color: transparent;
-    background-image: none;
+#workspaces button.focused {
+    background: @sel;
     color: @cyan;
-    font-weight: bold;
-    border-bottom: 2px solid @purple;
 }
-
+#workspaces button.empty {
+    color: @blue;
+}
 #workspaces button.urgent {
-    background-color: @red;
-    color: @crust;
+    background: @red;
+    color: @bg;
 }
 
-/* ---------- Modules ---------- */
-#window,
-#clock,
+/* Left text */
+#custom-layout,
+#window {
+    padding: 0 7px;
+    color: @white;
+}
+
+/* Right text */
+#language,
+#battery,
 #network,
+#bluetooth,
 #pulseaudio,
-#memory,
 #cpu,
-#tray {
-    background: @pill_bg;
-    color: @text;
-    margin: 2px 4px;
-    padding: 0 4px;
-    border-bottom: 2px solid transparent;
+#memory,
+#custom-gpu,
+#custom-kernel,
+#clock {
+    padding: 0 7px;
 }
 
-/* Module text colors (no underlines) */
-#window     { color: @text; }
-#clock      { color: @yellow; }
-#pulseaudio { color: @cyan; }
-#network    { color: @purple; }
-#cpu        { color: @red; }
-#memory     { color: @green; }
+#language,
+#memory        { color: @white; }
+#battery,
+#cpu,
+#custom-gpu,
+#custom-kernel { color: @white; }
+#network,
+#bluetooth,
+#pulseaudio,
+#clock         { color: @white; }
 
 /* Tray */
 #tray {
-    padding: 0 4px;
+    padding: 0 8px;
 }
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
 }
 
-/* ---------- Tooltips ---------- */
+/* Tooltips */
 tooltip {
-    background: @bar_bg;
-    font-family: IosevkaNerdFont;
-    border: 1px solid @cyan;
-    border-radius: 0;
+    background: @bg;
+    border: 1px solid @line;
 }
 
 tooltip label {
     color: @text;
     padding: 2px 4px;
 }
-#workspaces {
-    margin: 0 2px 1px 2px;
-}
 
-#window,
-#clock,
-#network,
-#pulseaudio,
-#memory,
-#cpu,
-#tray {
-    margin: 0 5px 2px 2px;   /* top right bottom left */
-}

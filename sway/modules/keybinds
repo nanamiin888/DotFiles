@@ -37,7 +37,10 @@ bindsym --no-warn $mod+w exec ~/.config/sway/scripts/change_wallpaper.sh
 bindsym $mod+Shift+b exec $term -e btop
 
 # Start Drift
-#bindsym $mod+m exec drift
+bindsym $mod+m exec $term -e drift
+
+# Watch anime (ani-cli)
+bindsym $mod+a exec $term -e ani-cli
 
 # Define a Word
 bindsym $mod+Shift+d exec ~/.local/bin/define

@@ -34,7 +34,7 @@ oxwc.set_warp_cursor_on_send(true)
 -- Moving the pointer into a window focuses it
 oxwc.set_focus_follows_mouse(true)
 -- X11 apps and games draw in real pixels on a scaled monitor instead of being stretched
-oxwc.set_xwayland_unscaled(true)
+-- oxwc.set_xwayland_unscaled(true)
 oxwc.set_repeat_rate(35, 200)
 -- oxwc.set_cursor_theme("Adwaita", 24)
 oxwc.autostart(
@@ -53,11 +53,11 @@ oxwc.layout.set_num_master(1)
 oxwc.set_floating_position("center")
 
 -- Appearance
-oxwc.border.set_width(2)
-oxwc.border.set_focused_color(colors.blue)
+oxwc.border.set_width(1)
+oxwc.border.set_focused_color(colors.fg)
 oxwc.border.set_unfocused_color(colors.grey)
-oxwc.gaps.set_inner(10)
-oxwc.gaps.set_outer(10)
+oxwc.gaps.set_inner(6)
+oxwc.gaps.set_outer(20)
 oxwc.gaps.set_smart(true)
 
 -- Input
@@ -73,17 +73,17 @@ oxwc.rule.add({ app_id = "mpv", width = 0.66 })
 -- oxwc.rule.add({ title = "Picture-in-Picture", floating = true })
 
 -- Bar
-oxwc.bar.set_font("IosevkaNerdFont:style=Bold:size=13")
+oxwc.bar.set_font("NotoSansMNerdFont:style=Regular:size=12")
 oxwc.bar.set_position("top")
 oxwc.bar.set_height(28)
 oxwc.bar.set_scheme_normal(colors.fg, colors.bg, colors.bg)
 oxwc.bar.set_scheme_occupied(colors.blue, colors.bg, colors.bg)
-oxwc.bar.set_scheme_selected(colors.cyan, colors.bg, colors.purple)
+oxwc.bar.set_scheme_selected(colors.blue, colors.dark, colors.dark)
 oxwc.bar.set_scheme_urgent(colors.bg, colors.red, colors.red)
 oxwc.bar.set_blocks({
-    oxwc.bar.block.ram({ format = " Ram {used}/{total} ", interval = 3, color = colors.blue, underline = true }),
-    oxwc.bar.block.shell({ format = " {} ", command = "uname -r", interval = 999999, color = colors.purple, underline = true }),
-    oxwc.bar.block.datetime({ date_format = " %b %d - %H:%M ", interval = 60, color = colors.cyan, underline = true }),
+    oxwc.bar.block.ram({ format = " Ram {used}/{total} /", interval = 3, color = colors.blue }),
+    oxwc.bar.block.shell({ format = "{} /", command = "uname -r", interval = 999999, color = colors.purple }),
+    oxwc.bar.block.datetime({ date_format = "%b %d - %H:%M", interval = 60, color = colors.cyan }),
 })
 
 -- Keybindings: oxwc.key.bind(modifiers, key, action [, description])

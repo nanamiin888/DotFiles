@@ -1,6 +1,6 @@
 {
   "special": {
-    "background": "#272727",
+    "background": "#191919",
     "foreground": "#ffffff",
     "cursor": "#ffffff"
   },
@@ -9,8 +9,8 @@
     "color1": "#c01c28",
     "color2": "#2ec27e",
     "color3": "#f5c211",
-    "color4": "#5294e2",
-    "color5": "#9841bb",
+    "color4": "#368af7",
+    "color5": "#a251c2",
     "color6": "#0ab9dc",
     "color7": "#c0bfbc",
     "color8": "#5e5c64",

@@ -1,78 +1,121 @@
 {
     "layer": "top",
-    "position": "bottom",
+    "position": "top",
     "height": 28,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
     "spacing": 0,
-    "modules-left": [
-        "sway/workspaces"
-    ],
-    "modules-center": [
-        "sway/window"
-    ],
+
+    "modules-left": ["sway/workspaces", "custom/layout", "sway/window"],
+    "modules-center": [],
     "modules-right": [
-        "pulseaudio",
-        "cpu",
-        "memory",
+        "group/connectivity",
+        "group/usage",
+        "custom/kernel",
         "clock",
         "tray"
     ],
 
     "sway/workspaces": {
-    "format": "{icon}",
-    "disable-scroll": false,
-    "persistent-workspaces": {
-        "1": [],
-        "2": [],
-        "3": [],
-        "4": [],
-        "5": [],
-        "6": []
-    }
-},
-    
-    "sway/window": {
-        "format": "{title}",
-        "max-length": 60,
+        "format": "{name}",
+        "disable-scroll": false,
+        "persistent-workspaces": {
+            "1": [], "2": [], "3": [],
+            "4": [], "5": [], "6": [],
+            "7": [], "8": [], "9": []
+        }
+    },
+
+    "custom/layout": {
+        "format": "[]=",
         "tooltip": false
     },
-    
+
+    "sway/window": {
+        "format": "{title}",
+        "max-length": 40,
+        "tooltip": false
+    },
+
+    "custom/kernel": {
+        "exec": "uname -r",
+        "interval": "once",
+        "format": "{} /",
+        "tooltip": false
+    },
+
     "clock": {
-        "format": "{:%d %b | %H:%M}",
-          "tooltip-format": "Hey There"
-    },
-
-    "pulseaudio": {
-        "format": "Vol {volume}%",
-        "format-muted": "vol mute",
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "scroll-step": 5,
-        "on-click": "pavucontrol"
-    },
-
-    "network": {
-        "format-wifi": "net {essid}",
-        "format-ethernet": "Eth",
-        "format-disconnected": "netoff",
-        "tooltip-format": "{ifname}: {ipaddr} ({signalStrength}%)",
-        "on-click": "nm-connection-editor"
-
+        "interval": 5,
+        "format": "{:%b %d - %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
     },
 
     "cpu": {
-        "interval": 3,
-        "format": "Cpu {usage}%",
+        "interval": 2,
+        "format": "Cpu {usage}% /",
+        "tooltip": false,
         "on-click": "alacritty -e btop"
     },
 
+    "custom/gpu": {
+        "exec": "~/.config/waybar/gpu.sh",
+        "return-type": "json",
+        "interval": 2,
+        "format": "󰢮 {}% /",
+        "on-click": "alacritty -e amdgpu_top --dark"
+    },
+
     "memory": {
-        "interval": 5,
-        "format": "Ram {used:0.1f}G",
+        "interval": 2,
+        "format": "Ram {used:0.1f}/{total:0.1f} /",
         "tooltip-format": "{used:0.1f} GB / {total:0.1f} GB ({percentage}%)",
         "on-click": "alacritty -e btop"
     },
 
     "tray": {
-        "icon-size": 14,
+        "icon-size": 16,
         "spacing": 6
+    },
+
+    "sway/language": {
+        "format": "{short} /",
+        "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
+    },
+
+    "group/connectivity": {
+        "orientation": "horizontal",
+        "modules": ["pulseaudio"]
+    },
+
+    "group/usage": {
+        "orientation": "horizontal",
+        "modules": ["memory"]
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "tooltip-format": "{status}",
+        "on-click": "blueman-manager"
+    },
+
+    "network": {
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰤨 ",
+        "format-disconnected": "󰤭 ",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname}",
+        "tooltip-format-disconnected": "Offline",
+        "on-click": "nm-connection-editor"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}% /",
+        "format-muted": "󰝟 /",
+        "format-icons": { "default": ["󰕾"] },
+        "scroll-step": 5,
+        "on-click": "pavucontrol"
     }
 }
